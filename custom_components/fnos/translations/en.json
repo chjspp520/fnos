@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "fnOS NAS",
+        "description": "Connect to a fnOS NAS (WebSocket port 5666)",
+        "data": {
+          "host": "Host",
+          "port": "Port (default 5666, 5667 for HTTPS)",
+          "ssl": "Use HTTPS/WSS",
+          "verify_ssl": "Verify TLS certificate (uncheck for self-signed certificates)",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "twofa": {
+        "title": "Two-factor authentication",
+        "description": "Two-factor authentication is enabled for this fnOS account. Enter the 6-digit code from your authenticator app.",
+        "data": {
+          "code": "6-digit code",
+          "restart": "Re-enter username and password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure fnOS",
+        "description": "Saving will sign in again and refresh the authorized session. A 6-digit code is required if two-factor authentication is enabled.",
+        "data": {
+          "host": "Host",
+          "port": "Port (default 5666, 5667 for HTTPS)",
+          "ssl": "Use HTTPS/WSS",
+          "verify_ssl": "Verify TLS certificate (uncheck for self-signed certificates)",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate fnOS",
+        "description": "The authorized session with fnOS expired or requires two-factor authentication again. Enter your password to sign in.",
+        "data": {
+          "password": "Password",
+          "ssl": "Use HTTPS/WSS"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to fnOS. Check the host and port.",
+      "invalid_auth": "Invalid username or password",
+      "invalid_twofa_code": "Invalid or expired code. Please try again.",
+      "twofa_setup_required": "Two-factor authentication is not set up on this account yet. Enable it in fnOS first.",
+      "twofa_protocol_error": "Two-factor endpoint returned errno=8192. Check your fnOS version and capture a web login request if the issue persists."
+    },
+    "abort": {
+      "already_configured": "This fnOS host is already configured",
+      "reauth_successful": "Re-authentication successful",
+      "reconfigure_successful": "Reconfiguration successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "fnOS options",
+        "data": {
+          "update_interval": "Update interval (seconds, 10-3600)",
+          "web_base_url": "Access base URL (blank to follow the browser address bar, e.g. http://nas.example.com:8123)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "飞牛 fnOS",
+        "description": "连接到飞牛 fnOS NAS（WebSocket 5666 端口）",
+        "data": {
+          "host": "主机地址",
+          "port": "端口（默认 5666，HTTPS 版为 5667）",
+          "ssl": "使用 HTTPS/WSS",
+          "verify_ssl": "校验证书（自签证书可取消勾选）",
+          "username": "用户名",
+          "password": "密码"
+        }
+      },
+      "twofa": {
+        "title": "两步验证",
+        "description": "该飞牛账号已启用双重验证，请输入身份验证器中的 6 位验证码。",
+        "data": {
+          "code": "6 位验证码",
+          "restart": "重新输入账号密码"
+        }
+      },
+      "reconfigure": {
+        "title": "重新配置飞牛 fnOS",
+        "description": "修改连接信息后会重新登录并刷新授权会话；若账号启用两步验证需输入验证码。",
+        "data": {
+          "host": "主机地址",
+          "port": "端口（默认 5666，HTTPS 版为 5667）",
+          "ssl": "使用 HTTPS/WSS",
+          "verify_ssl": "校验证书（自签证书可取消勾选）",
+          "username": "用户名",
+          "password": "密码"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新验证飞牛 fnOS",
+        "description": "与飞牛 NAS 的授权会话已失效或需要重新完成两步验证，请输入密码重新登录。",
+        "data": {
+          "password": "密码",
+          "ssl": "使用 HTTPS/WSS"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到 fnOS，请检查地址与端口",
+      "invalid_auth": "用户名或密码错误",
+      "invalid_twofa_code": "验证码错误或已过期，请重新输入",
+      "twofa_setup_required": "该账号尚未绑定两步验证，请先在飞牛端完成绑定",
+      "twofa_protocol_error": "两步验证接口返回 errno=8192，请确认飞牛系统版本；仍失败请抓取一次 fnOS 网页登录请求排查"
+    },
+    "abort": {
+      "already_configured": "该 fnOS 主机已配置",
+      "reauth_successful": "重新验证成功",
+      "reconfigure_successful": "重新配置成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "飞牛 fnOS 选项",
+        "data": {
+          "update_interval": "数据刷新间隔（秒，10-3600）",
+          "web_base_url": "访问基地址（留空自动跟随浏览器地址栏；例如 http://nas.example.com:8123）"
+        }
+      }
+    }
+  }
+}
